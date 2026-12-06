@@ -123,10 +123,10 @@ jobs:
           artifacts: dist
           run: |
             apt-get update
-            apt-get install -y --no-install-recommends python3 python3-pip libatomic1
-            python3 -m pip install --upgrade --require-hashes -r /pip-requirements.txt
-            python3 -m pip install "${PACKAGE_NAME}" --no-index --find-links /dist --force-reinstall
-            ty --help
+            apt-get install -y --no-install-recommends libatomic1 python3 python3-pip python3.13-venv
+            python3 -m venv .venv
+            .venv/bin/pip3 install "${PACKAGE_NAME}" --no-index --find-links /dist --force-reinstall
+            .venv/bin/"${MODULE_NAME}" --help
       - name: "Upload wheels"
         uses: actions/upload-artifact@v7
         with:
